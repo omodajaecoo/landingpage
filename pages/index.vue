@@ -237,21 +237,21 @@
     
     
     {
-      title: 'DISEÑADO PARA TU COPILOTO PERFECTO',
+      title: '',
       desc: '',
       linkUrl: '/reservations?vehicle=JAECOO%20J5',
       type: 'image',
       buttonText: 'RESERVAR',
       secondaryButtonText: 'FICHA TÉCNICA',
       secondaryButtonUrl: '/files/Ficha_Tecnica_JAECOO-J5.pdf',
-      topLeftText: '<span>DESDE</span><span class="home-banner-price-single__amount">$20.990</span>',
-      topLeftTextClass: '!font-[inherit] !font-bold !text-[0.42rem] lg:!text-[0.8rem] home-banner-price home-banner-price-single',
+      topRightText: '<span>DESDE</span><span class="home-banner-price-single__amount">$20.990</span>',
+      topRightTextClass: '!font-[inherit] !font-bold !text-[0.42rem] lg:!text-[0.8rem] home-banner-price home-banner-price-single',
       imgUrl: 'images/index/banner_J5.webp',
       imgUrlMobile: 'images/index/banner_J5_mobile.webp'
     },
     {
-      title: 'MUÉVETE CON NUEVAS ENERGÍAS',
-      desc: 'Asegura el tuyo',
+      title: '',
+      desc: '',
       linkUrl: '/reservations?vehicle=OMODA%20E5%20NEXT',
       type: 'image',
       buttonText: 'RESERVAR',

@@ -100,6 +100,12 @@
                 :class="[slide.topLeftTextClass, { anim: shouldAnimateSlideContent(idx) }]"
                 v-html="slide.topLeftText"
               />
+              <div
+                v-if="slide.topRightText"
+                class="top-right-text absolute z-10 text-white"
+                :class="[slide.topRightTextClass, { anim: shouldAnimateSlideContent(idx) }]"
+                v-html="slide.topRightText"
+              />
               <img
                 v-if="slide.logo"
                 :src="config.public.staticURL + '/' + slide.logo"
@@ -198,6 +204,8 @@ interface SlideItem {
   secondaryButtonUrl?: string;
   topLeftText?: string;
   topLeftTextClass?: string;
+  topRightText?: string;
+  topRightTextClass?: string;
   logo?: string;
   logoClass?: string;
   title: string;
@@ -428,15 +436,20 @@ onBeforeUnmount(() => {
   right: 0;
 }
 
-.top-left-text {
+.top-left-text,
+.top-right-text {
   top: 1.18rem;
-  left: 0.42rem;
   max-width: 80vw;
   font-family: "Inter", sans-serif;
   font-size: 0.24rem;
   font-weight: 500;
   line-height: 100%;
   letter-spacing: 0;
+}
+
+.top-left-text,
+.top-right-text {
+  left: 0.42rem;
 }
 
 .home-slide-logo {
@@ -451,11 +464,20 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 1024px) {
-  .top-left-text {
+  .top-left-text,
+  .top-right-text {
     top: 1.62rem;
-    left: 1.1rem;
     max-width: 6rem;
     font-size: 0.32rem;
+  }
+
+  .top-left-text {
+    left: 1.1rem;
+  }
+
+  .top-right-text {
+    left: auto;
+    right: 1.1rem;
   }
 
   .home-slide-logo {
