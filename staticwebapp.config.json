@@ -1,0 +1,200 @@
+{
+ "trailingSlash": "never",
+ "routes": [
+  {
+   "route": "/about",
+   "redirect": "/nosotros",
+   "statusCode": 301
+  },
+  {
+   "route": "/quote",
+   "redirect": "/cotizacion",
+   "statusCode": 301
+  },
+  {
+   "route": "/promises",
+   "redirect": "/propietarios/promesas",
+   "statusCode": 301
+  },
+  {
+   "route": "/after-sales/maintenance",
+   "redirect": "/propietarios/mantenimiento",
+   "statusCode": 301
+  },
+  {
+   "route": "/after-sales/spare-parts",
+   "redirect": "/propietarios/repuestos",
+   "statusCode": 301
+  },
+  {
+   "route": "/authorized-service",
+   "redirect": "/encuentranos",
+   "statusCode": 301
+  },
+  {
+   "route": "/cookieNotice",
+   "redirect": "/cookies",
+   "statusCode": 301
+  },
+  {
+   "route": "/models/jaecoo-j5",
+   "redirect": "/modelos/jaecoo-j5",
+   "statusCode": 301
+  },
+  {
+   "route": "/models/jaecoo-j7",
+   "redirect": "/modelos/jaecoo-j7",
+   "statusCode": 301
+  },
+  {
+   "route": "/models/omoda-c5",
+   "redirect": "/modelos/omoda-c5",
+   "statusCode": 301
+  },
+  {
+   "route": "/models/omoda-e5-next",
+   "redirect": "/modelos/omoda-e5-next",
+   "statusCode": 301
+  },
+  {
+   "route": "/models",
+   "redirect": "/modelos",
+   "statusCode": 301
+  },
+  {
+   "route": "/prueba-de-manejo",
+   "redirect": "/test-drive",
+   "statusCode": 301
+  },
+  {
+   "route": "/prueba-de-manejo.html",
+   "redirect": "/test-drive",
+   "statusCode": 301
+  },
+  {
+   "route": "/modelos",
+   "rewrite": "/modelos.html"
+  },
+  {
+   "route": "/modelos/omoda-c5",
+   "rewrite": "/omoda-c5.html"
+  },
+  {
+   "route": "/modelos/omoda-e5-next",
+   "rewrite": "/omoda-e5-next.html"
+  },
+  {
+   "route": "/modelos/jaecoo-j5",
+   "rewrite": "/jaecoo-j5.html"
+  },
+  {
+   "route": "/modelos/jaecoo-j7",
+   "rewrite": "/jaecoo-j7.html"
+  },
+  {
+   "route": "/super-hibrido",
+   "rewrite": "/super-hibrido.html"
+  },
+  {
+   "route": "/nosotros",
+   "rewrite": "/nosotros.html"
+  },
+  {
+   "route": "/cotizacion",
+   "rewrite": "/cotizacion.html"
+  },
+  {
+   "route": "/test-drive",
+   "rewrite": "/test-drive.html"
+  },
+  {
+   "route": "/reservas",
+   "rewrite": "/reservas.html"
+  },
+  {
+   "route": "/propietarios/mantenimiento",
+   "rewrite": "/mantenimiento.html"
+  },
+  {
+   "route": "/propietarios/promesas",
+   "rewrite": "/promesas.html"
+  },
+  {
+   "route": "/propietarios/repuestos",
+   "rewrite": "/repuestos.html"
+  },
+  {
+   "route": "/propietarios/descargas",
+   "rewrite": "/descargas.html"
+  },
+  {
+   "route": "/encuentranos",
+   "rewrite": "/encuentranos.html"
+  },
+  {
+   "route": "/privacidad",
+   "rewrite": "/privacidad.html"
+  },
+  {
+   "route": "/cookies",
+   "rewrite": "/cookies.html"
+  },
+  {
+   "route": "/thank-you",
+   "rewrite": "/thank-you.html"
+  },
+  {
+   "route": "/_build/*",
+   "statusCode": 404
+  },
+  {
+   "route": "/gestioninternaoj/*",
+   "statusCode": 404
+  },
+  {
+   "route": "/inventario-piezas-graficas.*",
+   "statusCode": 404
+  },
+  {
+   "route": "/LEEME-PUBLICAR.txt",
+   "statusCode": 404
+  },
+  {
+   "route": "/3d/*",
+   "headers": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'",
+    "Cache-Control": "public, max-age=604800"
+   }
+  }
+ ],
+ "responseOverrides": {
+  "404": {
+   "rewrite": "/404.html",
+   "statusCode": 404
+  }
+ },
+ "globalHeaders": {
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://ayas-formweb-prd.powerappsportals.com https://checkout.ayasa.ec https://checkout.omodajaecoo.ec https://www.facebook.com; frame-ancestors 'self'; upgrade-insecure-requests",
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), accelerometer=(self), gyroscope=(self), xr-spatial-tracking=(self), fullscreen=(self \"https://www.youtube-nocookie.com\" \"https://www.youtube.com\"), autoplay=(self \"https://www.youtube-nocookie.com\" \"https://www.youtube.com\"), payment=(self \"https://ayas-formweb-prd.powerappsportals.com\"), browsing-topics=()",
+  "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+  "X-Permitted-Cross-Domain-Policies": "none"
+ },
+ "mimeTypes": {
+  ".fbs": "application/octet-stream",
+  ".mt": "application/octet-stream",
+  ".fbx": "application/octet-stream",
+  ".patt": "text/plain",
+  ".bin": "application/octet-stream",
+  ".dds": "application/octet-stream",
+  ".dat": "application/octet-stream",
+  ".env": "application/octet-stream",
+  ".gz": "application/octet-stream",
+  ".wasm": "application/wasm",
+  ".map": "application/json",
+  ".webmanifest": "application/manifest+json"
+ }
+}

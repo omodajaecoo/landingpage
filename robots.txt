@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /_build/
+Disallow: /inventario-piezas-graficas.html
+Disallow: /inventario-piezas-graficas.csv
+
+Sitemap: https://omodajaecoo.ec/sitemap.xml

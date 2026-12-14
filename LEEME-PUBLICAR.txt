@@ -1,0 +1,6 @@
+OMODA | JAECOO Ecuador · web para Azure Static Web Apps
+Versión de producción del 2026-12-14.
+
+- Copia TODO el contenido de esta carpeta en la raíz del repositorio de GitHub (deja la carpeta .github que ya existe).
+- En .github/workflows/azure-static-web-apps-....yml: app_location "/", api_location "", output_location "", skip_app_build: true
+- staticwebapp.config.json maneja direcciones limpias, redirecciones 301 de la web anterior, la página 404 y las cabeceras de seguridad.

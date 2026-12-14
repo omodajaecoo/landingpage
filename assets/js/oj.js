@@ -1,0 +1,378 @@
+/* OMODA | JAECOO Ecuador · comportamiento común (sin dependencias)
+   Configuración en <body>: data-endpoint (URL que recibe formularios), data-ga (Google Analytics 4), data-gtm (Tag Manager). */
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var Q=new URLSearchParams(location.search),B=document.body;
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  /* ---------- Menú móvil y desplegables ---------- */
+  var hdr=$('.hdr'),menu=$('.menu');
+  if(menu&&hdr){menu.addEventListener('click',function(){var o=hdr.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Cerrar':'Menú'})}
+  function closeAll(){$$('.has.open').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')})}
+  $$('.has>button').forEach(function(b){
+    var li=b.parentNode;
+    b.addEventListener('click',function(e){e.stopPropagation();var o=!li.classList.contains('open');closeAll();li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.has'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* ---------- Filtros de modelos (por tecnología y por marca, combinables) ---------- */
+  var fstate={};
+  function applyFilter(sel){
+    var t=$(sel);if(!t)return;var st=fstate[sel]||{};
+    $$('[data-brand]',t).forEach(function(c){
+      var ok=Object.keys(st).every(function(k){return st[k]==='all'||c.getAttribute('data-'+k)===st[k]});
+      c.hidden=!ok;
+    });
+  }
+  $$('[data-filter-group]').forEach(function(g){
+    var sel=g.getAttribute('data-filter-group'),key=g.getAttribute('data-filter-key')||'brand';
+    fstate[sel]=fstate[sel]||{};fstate[sel][key]='all';
+    $$('button[data-f]',g).forEach(function(b){b.addEventListener('click',function(){
+      $$('button[data-f]',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      fstate[sel][key]=b.getAttribute('data-f');applyFilter(sel);
+    })});
+    var pre=key==='brand'?Q.get('marca'):Q.get('tipo');
+    if(pre){var pb=$('button[data-f="'+pre.replace(/"/g,'')+'"]',g);if(pb)pb.click()}
+  });
+
+  /* ---------- Carrusel del home ---------- */
+  $$('.car').forEach(function(car){
+    var track=$('.slides',car),slides=$$('.slide',car),dots=$$('.dots button',car),i=0,timer;
+    function go(n){i=(n+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft,behavior:'smooth'})}
+    function mark(){var n=Math.round(track.scrollLeft/track.clientWidth);i=n;dots.forEach(function(d,k){d.setAttribute('aria-current',k===n)})}
+    track.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(mark,60)});
+    dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+    var p=$('[data-prev]',car),nx=$('[data-next]',car);
+    if(p)p.addEventListener('click',function(){go(i-1)});
+    if(nx)nx.addEventListener('click',function(){go(i+1)});
+    car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+    /* Clic en la imagen: mitad derecha avanza, mitad izquierda retrocede (no en enlaces ni botones) */
+    track.addEventListener('click',function(e){
+      if(e.target.closest('a,button,input,select,textarea,label'))return;
+      if(window.getSelection&&String(window.getSelection()).length)return;
+      var r=track.getBoundingClientRect();go(e.clientX-r.left>r.width/2?i+1:i-1);
+    });
+  });
+
+  /* ---------- Colores en la ficha de modelo ---------- */
+  $$('.colors').forEach(function(box){
+    var sws=$$('.sw',box),stages=$$('.stage>*',box),name=$('[data-colorname]',box);
+    sws.forEach(function(s,k){s.addEventListener('click',function(){
+      sws.forEach(function(x){x.setAttribute('aria-pressed',x===s)});
+      var go=function(){stages.forEach(function(st,j){st.classList.toggle('show',j===k)})};
+      var im=stages[k]&&(stages[k].tagName==='IMG'?stages[k]:$('img',stages[k]));
+      if(im&&!(im.complete&&im.naturalWidth)){im.loading='eager';(im.decode?im.decode():Promise.reject()).then(go,go)}else go();
+      if(name)name.textContent=s.getAttribute('data-name');
+    })});
+    // Precarga de todos los colores cuando la sección se acerca, para que el cambio sea inmediato
+    function preload(){$$('img',box).forEach(function(i){i.loading='eager';if(i.decode)i.decode().catch(function(){})})}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){preload();io.disconnect()}},{rootMargin:'800px 0px'});io.observe(box)}else preload();
+    sws.forEach(function(s){s.addEventListener('pointerenter',preload,{once:true});s.addEventListener('touchstart',preload,{once:true,passive:true})});
+  });
+
+  /* ---------- Pestañas (Encuéntranos) ---------- */
+  $$('[role=tablist]').forEach(function(tl){
+    var tabs=$$('[role=tab]',tl);
+    function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})}
+    tabs.forEach(function(t){t.addEventListener('click',function(){show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'))})});
+    var h=location.hash.slice(1),t=tabs.filter(function(x){return x.getAttribute('aria-controls')===h})[0];
+    if(t)show(t);
+  });
+
+  /* ---------- Filtro por ciudad (talleres) ---------- */
+  $$('[data-city-filter]').forEach(function(g){
+    var list=$(g.getAttribute('data-city-filter'));
+    $$('button',g).forEach(function(b){b.addEventListener('click',function(){
+      $$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      var c=b.getAttribute('data-city');
+      $$('[data-city]',list).forEach(function(s){s.hidden=!(c==='all'||s.getAttribute('data-city')===c)});
+    })});
+  });
+
+  /* ---------- Mapa de Encuéntranos ---------- */
+  $$('.fmap').forEach(function(m){
+    var marks=$$('.mk',m);
+    function panel(){return $$('.finder [role=tabpanel]').filter(function(p){return !p.hidden})[0]}
+    function sync(){
+      var p=panel();if(!p)return;var key={concesionarios:'dealers',talleres:'shops',exhibiciones:'exhibits'}[p.id]||'dealers';m.setAttribute('data-mode',key);
+      var cur=($('[data-city-filter] [aria-pressed=true]',p)||{}).getAttribute?$('[data-city-filter] [aria-pressed=true]',p).getAttribute('data-city'):'all';
+      marks.forEach(function(k){var n=+k.getAttribute('data-'+key);k.classList.toggle('off',!n);$('.n',k).textContent=n;k.classList.toggle('on',k.getAttribute('data-city')===cur)});
+    }
+    function pick(k){var p=panel();if(!p)return;var c=k.getAttribute('data-city');
+      if(k.classList.contains('on'))c='all';
+      var b=$('[data-city-filter] [data-city="'+c+'"]',p);if(b)b.click();
+      if(innerWidth<=900){var g=$('[data-city-filter]',p);if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}}
+    marks.forEach(function(k){k.addEventListener('click',function(){pick(k)});k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}})});
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[role=tab],[data-city-filter] button'))setTimeout(sync,0)});
+    sync();
+  });
+
+  /* ---------- Calculadora de ahorro ---------- */
+  $$('[data-calc]').forEach(function(C){
+    var sec=C.closest('section')||document;
+    function price(k){var e=$('[data-p="'+k+'"]',sec);if(!e)return 0;var t=e.textContent.replace(/[^0-9,.]/g,'');
+      if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)||0}
+    function money(v){v=Math.round(v*100)/100;var p=v.toFixed(2).split('.');return '$'+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1]}
+    function num(v,d){var s=v.toFixed(d||0);var p=s.split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(p[1]?','+p[1]:'')}
+    function o(k){return $('[data-o="'+k+'"]',C)}
+    function pressed(sel){return $(sel+'[aria-pressed=true]',C)}
+    var km=$('#calc-km',C),ref=$('#calc-ref',C),LOSS=1.1,DAYS=30;
+    function fill(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.parentNode.style.setProperty('--p',p+'%')}
+    function plural(n,a,b){return n===1?a:b}
+    function run(){
+      var mb=pressed('[data-m]'),t=mb.getAttribute('data-t'),d=JSON.parse(mb.getAttribute('data-d'));
+      var day=+km.value,kmgalRef=+ref.value,fuel=price(pressed('[data-fuel]').getAttribute('data-fuel')),kwh=price('kwh');
+      var home=pressed('[data-home]').getAttribute('data-home')==='1';
+      C.setAttribute('data-type',t);
+      var month=day*DAYS,old=month/kmgalRef*fuel,gas=0,ele=0,l3,v3,l4,v4;
+      if(t==='h'){gas=month/d.kmgal*fuel;
+        var tanks=month/(d.kmgal*d.tank);l3='Llenarás el tanque';v3=(tanks<1?'Menos de 1 vez':num(Math.ceil(tanks))+' '+plural(Math.ceil(tanks),'vez','veces'))+' al mes';
+        var dd=Math.floor(d.kmgal*d.tank/day);l4='Un tanque lleno te dura';v4=num(dd)+' '+plural(dd,'día','días');}
+      else if(t==='e'){ele=month*d.kwhkm*LOSS*kwh;
+        var ch=month/d.range;l3='Cargarás la batería completa';v3=(ch<1?'Menos de 1 vez':num(Math.ceil(ch))+' '+plural(Math.ceil(ch),'vez','veces'))+' al mes';
+        var de=Math.floor(d.range/day);l4='Una carga completa te dura';v4=de<1?'Menos de 1 día':num(de)+' '+plural(de,'día','días');}
+      else{var evd=home?Math.min(day,d.ev):0,gd=day-evd;ele=evd*DAYS*d.kwhkm*LOSS*kwh;gas=gd*DAYS/d.kmgal*fuel;
+        l3='Manejarás en modo 100 % eléctrico';v3=num(Math.round(evd/day*100))+' % de tus km';
+        l4='Un tanque lleno te dura';v4=gd<=0?'Casi no usarás gasolina':(function(n){return num(n)+' '+plural(n,'día','días')})(Math.floor(d.kmgal*d.tank/gd));}
+      var nw=gas+ele,sm=Math.max(0,old-nw);
+      o('km').textContent=day;o('ref').textContent=kmgalRef;o('name').textContent=$('span',mb).textContent;
+      o('old').textContent=money(old);o('new').textContent=money(nw);
+      o('mix').textContent=(t==='p'&&home&&ele>0)?(gas>0?'Gasolina '+money(gas)+' · electricidad '+money(ele):'Solo electricidad, cargando en casa'):'';
+      o('l3').textContent=l3;o('v3').textContent=v3;o('l4').textContent=l4;o('v4').textContent=v4;
+      o('sm').textContent=money(sm);o('sy').textContent=money(sm*12);
+      fill(km);fill(ref);
+    }
+    C.addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b||!C.contains(b))return;
+      $$('.tab',b.parentNode).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()});
+    km.addEventListener('input',run);ref.addEventListener('input',run);
+    var qm=Q.get('modelo');if(qm){var mb=$('[data-m="'+qm+'"]',C);if(mb)$$('[data-m]',C).forEach(function(x){x.setAttribute('aria-pressed',x===mb?'true':'false')})}
+    run();
+  });
+
+  /* ---------- Formularios ---------- */
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  // Cédula ecuatoriana: provincia 01-24 o 30, tercer dígito menor a 6 y dígito verificador módulo 10
+  function cedulaOk(v){
+    if(!/^\d{10}$/.test(v))return false;var p=+v.slice(0,2);if(!((p>=1&&p<=24)||p===30)||+v[2]>=6)return false;
+    var s=0;for(var i=0;i<9;i++){var d=+v[i]*(i%2?1:2);s+=d>9?d-9:d}return (10-s%10)%10===+v[9];
+  }
+  $$('[data-cedula]').forEach(function(inp){inp.addEventListener('input',function(){inp.setCustomValidity(inp.value&&!cedulaOk(inp.value)?'Revisa el número de cédula.':'')})});
+  var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  $$('[data-min-today]').forEach(function(d){d.min=today.toISOString().slice(0,10)});
+
+  // Modelo y versión preseleccionados por URL (?modelo=jaecoo-j7&version=Premium)
+  var qm=Q.get('modelo');
+  if(qm)$$('input[name=modelo]').forEach(function(r){if(r.value===qm)r.checked=true});
+  function fillVersions(form){
+    var m=$('input[name=modelo]:checked',form),sel=$('select[data-versions]',form);if(!m||!sel)return;
+    var vs=JSON.parse(m.getAttribute('data-versions')||'[]'),cur=sel.value||Q.get('version');
+    sel.innerHTML='<option value="">Elige una versión</option>'+vs.map(function(v){return '<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('');
+  }
+  $$('form').forEach(function(f){
+    fillVersions(f);
+    $$('input[name=modelo]',f).forEach(function(r){r.addEventListener('change',function(){fillVersions(f)})});
+  });
+
+  function payload(f){
+    var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+    var m=$('input[name=modelo]:checked',f);if(m)d.modelo_nombre=m.getAttribute('data-name');
+    d.formulario=f.getAttribute('data-form');d.pagina=location.pathname;d.fecha_envio=new Date().toISOString();
+    ['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid'].forEach(function(k){if(Q.get(k))d[k]=Q.get(k)});
+    return d;
+  }
+  function done(f,ok){
+    var box=$(f.getAttribute('data-ok')),err=$(f.getAttribute('data-ok')+'-err'),btn=$('button[type=submit]',f);
+    if(btn)btn.disabled=false;
+    if(ok){f.hidden=true;if(err)err.hidden=true;box.hidden=false;box.focus();box.scrollIntoView({block:'center'});
+      if(window.dataLayer)window.dataLayer.push({event:'form_submit',form:f.getAttribute('data-form')});
+      if(window.gtag)window.gtag('event','generate_lead',{form:f.getAttribute('data-form')});
+    }else if(err){err.hidden=false}
+  }
+  $$('form[data-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!f.reportValidity())return;
+      var d=payload(f);if(d.empresa)return; // trampa anti-spam: los bots llenan este campo oculto
+      var ep=B.getAttribute('data-endpoint'),btn=$('button[type=submit]',f);
+      if(!ep){done(f,true);return} // sin servidor configurado: modo demostración
+      if(btn)btn.disabled=true;
+      fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){done(f,r.ok)}).catch(function(){done(f,false)});
+    });
+  });
+
+  /* ---------- Reservas: pasos ---------- */
+  var rs=$('#reserva');
+  if(rs){
+    var panes=$$('[data-step]',rs),marks=$$('.steps li'),cur=0;
+    var step=function(n,quiet){cur=n;panes.forEach(function(p,k){p.hidden=k!==n});marks.forEach(function(m,k){m.className=k<n?'done':(k===n?'on':'')});sum();if(!quiet)window.scrollTo({top:rs.getBoundingClientRect().top+scrollY-140,behavior:'smooth'})};
+    var val=function(n){var el=$('input[name='+n+']:checked',rs)||$('[name='+n+']',rs);if(!el)return '';return n==='modelo'?el.getAttribute('data-name'):el.value};
+    var sum=function(){
+      $$('[data-sum]').forEach(function(d){d.textContent=val(d.getAttribute('data-sum'))||'—'});
+      var m=$('input[name=modelo]:checked',rs),cl=$('#colorOpts');
+      if(m&&cl&&cl.getAttribute('data-for')!==m.value){
+        var cols=JSON.parse(m.getAttribute('data-colors'));cl.setAttribute('data-for',m.value);
+        cl.innerHTML=cols.map(function(c,k){return '<label><input type="radio" name="color" value="'+esc(c[0])+'"'+(k?'':' checked')+' required><i style="display:block;width:100%;height:36px;background:'+esc(c[1])+';border:1px solid var(--line)"></i><b>'+esc(c[0])+'</b></label>'}).join('');
+        sum();
+      }
+    };
+    $$('[data-next-step]',rs).forEach(function(b){b.addEventListener('click',function(){var p=panes[cur];var bad=$$('input,select',p).filter(function(x){return !x.checkValidity()})[0];if(bad){bad.reportValidity();return}step(cur+1)})});
+    $$('[data-prev-step]',rs).forEach(function(b){b.addEventListener('click',function(){step(cur-1)})});
+    rs.addEventListener('change',sum);
+    step(0,true);
+  }
+
+  /* ---------- Cookies (Ley Orgánica de Protección de Datos Personales) y analítica ---------- */
+  function loadAnalytics(){
+    var ga=B.getAttribute('data-ga'),gtm=B.getAttribute('data-gtm');
+    window.dataLayer=window.dataLayer||[];
+    if(gtm){window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtm);document.head.appendChild(s)}
+    var ids=(ga||'').split(',').map(function(x){return x.trim()}).filter(Boolean);   /* admite varios ID de GA4 separados por coma */
+    if(ids.length){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ids[0]);document.head.appendChild(g);
+      window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());ids.forEach(function(id){window.gtag('config',id,{anonymize_ip:true})})}
+  }
+  var ck=$('#cookie'),pref=store.get('oj-cookies');
+  if(pref==='all')loadAnalytics();
+  if(ck){
+    if(!pref)ck.hidden=false;
+    $$('[data-cookie]',ck).forEach(function(b){b.addEventListener('click',function(){
+      var a=b.getAttribute('data-cookie'),det=$('[data-cookie-detail]',ck);
+      if(a==='config'){det.hidden=false;b.textContent='Guardar';b.setAttribute('data-cookie','save');return}
+      var v=(a==='accept'||(a==='save'&&$('#ck-analytics').checked))?'all':'necessary';
+      store.set('oj-cookies',v);ck.hidden=true;if(v==='all')loadAnalytics();
+    })});
+    $$('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',function(){ck.hidden=false;$('#ck-analytics').checked=store.get('oj-cookies')==='all';ckh()})});
+    // Los botones flotantes suben mientras se ve el aviso de cookies
+    var ckh=function(){document.documentElement.style.setProperty('--ckh',ck.hidden?'0px':ck.offsetHeight+'px')};
+    ckh();addEventListener('resize',ckh);ck.addEventListener('click',function(){setTimeout(ckh,0)});
+  }
+
+  /* ---------- Botones flotantes: en pantallas táctiles el primer toque abre y el segundo entra ---------- */
+  var fabs=$$('.fab'),fabBox=$('.fabs');
+  // Aparecen después de bajar un poco (Martín, 2026-12-14)
+  if(fabBox){var fabShow=function(){var on=scrollY>Math.min(320,innerHeight*.4);fabBox.classList.toggle('on',on);if(!on)fabs.forEach(function(x){x.classList.remove('open')})};fabShow();addEventListener('scroll',fabShow,{passive:true})}
+  if(fabs.length){
+    var ptr='mouse';
+    fabs.forEach(function(f){
+      f.addEventListener('pointerdown',function(e){ptr=e.pointerType});
+      f.addEventListener('click',function(e){
+        var touch=ptr==='touch'||ptr==='pen'||matchMedia('(hover: none)').matches;
+        if(touch&&!f.classList.contains('open')){e.preventDefault();fabs.forEach(function(x){x.classList.toggle('open',x===f)})}
+      })});
+    document.addEventListener('click',function(e){if(!e.target.closest('.fab'))fabs.forEach(function(x){x.classList.remove('open')})});
+  }
+
+  /* ---------- Etiquetas de maqueta ---------- */
+  var tg=$('#toggleTbd');
+  if(tg){tg.addEventListener('click',function(){var c=B.classList.toggle('clean');tg.textContent=c?'Mostrar pendientes':'Ocultar pendientes'})}
+})();
+
+// Video del comercial: se carga YouTube solo al hacer clic (más rápido y sin cookies antes de tiempo)
+document.querySelectorAll('.yt[data-yt]').forEach(function(box){
+  var b = box.querySelector('.yt-play'); if(!b) return;
+  b.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+    f.title = 'Comercial OMODA | JAECOO Ecuador';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
+    box.innerHTML = ''; box.style.backgroundImage = 'none'; box.appendChild(f); box.classList.add('on');
+  });
+});
+
+// Visor 3D: se carga al hacer clic
+document.querySelectorAll('.v3d-play').forEach(function(b){
+  b.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = b.dataset.src; f.title = b.dataset.title || 'Visor 3D';
+    f.allow = 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer'; f.allowFullscreen = true;
+    var box = b.parentNode; box.innerHTML = ''; box.appendChild(f); box.classList.add('on');
+  });
+});
+
+/* Videos en bucle (Súper híbrido): se reproducen solo cuando están en pantalla; sin movimiento si el usuario lo pide */
+(function () {
+  var vids = document.querySelectorAll('video.loopv');
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+      else v.pause();
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+
+/* ---------- Formularios de Power Apps (CRM de AYASA) ----------
+   Mismo puente que la web anterior: el formulario avisa a la página con postMessage.
+   resize = ajusta el alto · redirect = se envió (muestra «Gracias» en /thank-you, donde GTM cuenta la conversión)
+   payment_redirect = solo Reservas: envía al usuario a la pasarela de pago (checkout). */
+(function () {
+  var ORIGIN = 'https://ayas-formweb-prd.powerappsportals.com';
+  var PAY_HOSTS = ['checkout.ayasa.ec', 'checkout.omodajaecoo.ec'];
+  var B = document.body, prod = B.classList.contains('prod');
+  var TY = prod ? '/thank-you' : 'thank-you.html';
+  var frames = [].slice.call(document.querySelectorAll('iframe[data-powerapps-form]'));
+
+  /* Página /thank-you abierta directamente: válida solo si viene del formulario (como la web anterior) */
+  if (B.classList.contains('ty-page')) {
+    var t = null; try { t = sessionStorage.getItem('tyAccess'); sessionStorage.removeItem('tyAccess'); } catch (e) {}
+    var fromForm = (document.referrer || '').indexOf('powerappsportals.com') > -1 || (t && Date.now() - parseInt(t, 10) < 15000);
+    if (!fromForm) { if (prod) location.replace('/'); return; }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'gtm.historyChange', 'gtm.newUrl': location.href, 'gtm.historyChangeSource': 'load' });  /* dispara las conversiones de GTM */
+    return;
+  }
+  if (!frames.length) return;
+
+  /* En iPhone/iPad, Reservas abre el formulario directo (antes lo hacía la etiqueta 31 de GTM) */
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var direct = frames.filter(function (f) { return f.getAttribute('data-ios-direct') === '1'; })[0];
+  if (ios && direct) { location.replace(direct.src.split('?')[0] + location.search); return; }
+
+  /* Pasa las UTM de la campaña al formulario (antes lo hacía la etiqueta 32 de GTM) */
+  if (location.search.length > 1) frames.forEach(function (f) {
+    f.src = f.src + (f.src.indexOf('?') > -1 ? '&' : '?') + location.search.slice(1);
+  });
+
+  function parse(d) {
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return null; } }
+    return d && typeof d === 'object' && !Array.isArray(d) ? d : null;
+  }
+  function frameOf(w) { for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === w) return frames[i]; return null; }
+  function thanks() {
+    try { sessionStorage.setItem('tyAccess', String(Date.now())); } catch (e) {}
+    var src = location.pathname.replace(/^\/+/, '').replace(/\.html$/, '') || 'inicio';
+    history.pushState({ ty: 1 }, '', TY + '?source=' + encodeURIComponent(src));   /* GTM lo ve como cambio de página */
+    var ty = document.getElementById('ty-inline'), main = document.getElementById('main');
+    if (ty && main) { [].forEach.call(main.children, function (el) { if (el !== ty) el.hidden = true; }); ty.hidden = false; }
+    window.scrollTo(0, 0);
+    window.addEventListener('popstate', function () { location.reload(); });
+  }
+  function pay(url, fields) {
+    var u; try { u = new URL(url); } catch (e) { return; }
+    if (u.protocol !== 'https:' || PAY_HOSTS.indexOf(u.hostname) < 0 || !fields || typeof fields !== 'object' || Array.isArray(fields)) return;
+    var f = document.createElement('form'); f.method = 'POST'; f.action = u.href; f.acceptCharset = 'UTF-8'; f.style.display = 'none';
+    Object.keys(fields).forEach(function (k) {
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k] == null ? '' : String(fields[k]); f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
+  }
+  window.addEventListener('message', function (ev) {
+    if (ev.origin !== ORIGIN) return;
+    var m = parse(ev.data); if (!m || typeof m.type !== 'string') return;
+    var fr = frameOf(ev.source) || frames[0];
+    if (m.type === 'resize') { var h = Number(m.height); if (isFinite(h) && h > 0) fr.style.height = h + 'px'; return; }
+    if (m.type === 'redirect') { thanks(); return; }
+    if (m.type === 'payment_redirect' && fr.getAttribute('data-payment') === '1' && typeof m.url === 'string') pay(m.url, m.fields);
+  }, false);
+})();
+/* Alto de la cabecera (y aviso superior si se ve) para que los banners quepan en la primera pantalla */
+(function(){var h=document.getElementById('hdr');if(!h)return;var n=document.querySelector('.notice');
+function f(){var v=h.offsetHeight+(n&&!n.hidden&&n.offsetParent!==null?n.offsetHeight:0);document.documentElement.style.setProperty('--hdr',v+'px')}
+f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(h);if(n)ro.observe(n)}})();
