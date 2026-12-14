@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de contenidos · OMODA | JAECOO</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/source-han-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/gestioninternaoj/app/panel.css">
+</head>
+<body class="login">
+<main class="login-box" id="login" hidden>
+  <img class="login-logo" src="/assets/img/logos/omodajaecoo-negro.svg" alt="OMODA | JAECOO" width="3874" height="232">
+  <h1>Panel de contenidos</h1>
+  <p class="mute">Acceso exclusivo para editar textos, imágenes y noticias del sitio.</p>
+  <form id="loginf" autocomplete="on">
+    <label>Usuario<input name="usuario" autocomplete="username" required maxlength="60"></label>
+    <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <p class="err" id="loginerr" role="alert" hidden></p>
+    <button class="btn" type="submit">Ingresar</button>
+  </form>
+  <p class="mute small">La sesión se cierra sola tras 1 hora sin actividad.</p>
+</main>
+<div id="app" data-root="/" data-api="/api/panel" hidden></div>
+<script src="/gestioninternaoj/app/panel.js"></script>
+</body>
+</html>
