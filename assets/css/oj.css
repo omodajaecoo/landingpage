@@ -331,13 +331,6 @@ fieldset{border:0;padding:0;margin:0}
 
 /* Responsive */
 @media(max-width:1300px){
-  .nav{display:none}
-  .menu{display:block}
-  .hdr.open .nav{display:grid;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px var(--gut) 24px;gap:0;border-bottom:1px solid var(--line);max-height:calc(100svh - 80px);overflow-y:auto}
-  .hdr.open .nav>a,.hdr.open .nav>.has>button{padding:16px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;font-size:14px}
-  .hdr.open .drop{position:static;box-shadow:none;border:0}
-  .hdr.open .drop .wrap{padding:12px 0}
-  .hdr.open .drop.simple .wrap{display:grid;gap:14px}
   .mm{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ayasa{margin-left:0}
   .ftr .top{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -523,7 +516,7 @@ table.compare th[scope=row]{font-weight:400;color:var(--mute);font-size:13px;let
 .prod .ph figcaption{visibility:hidden}
 .prod .tbd{text-decoration:none;cursor:auto}
 
-@media(max-width:1300px){.hcta{display:none}.hdr.open .navcta{display:block;color:var(--blue-deep)}}
+@media(max-width:1100px){.hcta{display:none}.hdr.open .navcta{display:block;color:var(--blue-deep)}}
 @media(max-width:860px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.vgrid{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}}
 @media(max-width:600px){.vgrid,.vs{grid-template-columns:1fr}.vs article+article{border-left:0;border-top:1px solid var(--line)}.quick a{padding:16px 12px}.quick b{font-size:12.5px;letter-spacing:.06em}}
 table.compare{table-layout:fixed}table.compare thead th:first-child{width:150px}
@@ -969,3 +962,22 @@ table.compare thead th:first-child,table.compare tr>td:first-child:empty{positio
 }
 /* E5 NEXT: logo ancho, un poco más chico para no tocar el auto */
 @media (min-width:701px){[data-model=E5N] .mname .lg,.slide[data-model=E5N] .slide-t .lg{height:clamp(24px,2.6vw,42px)!important}}
+
+/* Martín 2026-12-14: menú completo desde 1101 px (PC Windows con escala 125-150 % = 1229-1536 px). Entre 1101 y 1300, más compacto. */
+@media(max-width:1100px){
+  .nav{display:none}
+  .menu{display:block}
+  .hdr.open .nav{display:grid;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px var(--gut) 24px;gap:0;border-bottom:1px solid var(--line);max-height:calc(100svh - 80px);overflow-y:auto}
+  .hdr.open .nav>a,.hdr.open .nav>.has>button{padding:16px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;font-size:14px}
+  .hdr.open .drop{position:static;box-shadow:none;border:0}
+  .hdr.open .drop .wrap{padding:12px 0}
+  .hdr.open .drop.simple .wrap{display:grid;gap:14px}
+}
+@media(min-width:1101px) and (max-width:1300px){
+  .nav{gap:clamp(12px,calc(4vw - 30px),20px)}
+  .nav>a,.nav>.has>button{font-size:12.5px;letter-spacing:.05em}
+  .hdr .wrap{gap:18px}
+  .brandlink img,.brandlink svg{width:160px}
+  .hcta{margin-left:6px}
+  .hcta{padding:0 18px}
+}
