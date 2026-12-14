@@ -34,6 +34,8 @@ jobs:
                const coredemo = require('@actions/core')
                return await coredemo.getIDToken()
            result-encoding: string
+      - name: Aplicar cambios del panel
+        run: node api/aplicar.js
 
       - name: Build And Deploy
         id: builddeploy
@@ -43,7 +45,7 @@ jobs:
           action: "upload"
           ###### Repository/Build Configurations ######
           app_location: "/"
-          api_location: ""
+          api_location: "api"
           output_location: ""      # ⚠️ vacío porque ya estamos dentro de dist
           skip_app_build: true
           github_id_token: ${{ steps.idtoken.outputs.result }}

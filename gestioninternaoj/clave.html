@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Código de contraseña · Panel OMODA | JAECOO</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/gestioninternaoj/app/panel.css">
+</head>
+<body class="login">
+<main class="login-box">
+  <img class="login-logo" src="/assets/img/logos/omodajaecoo-negro.svg" alt="OMODA | JAECOO" width="3874" height="232">
+  <h1>Código de contraseña</h1>
+  <p class="mute">Escriba la contraseña que quiere usar en el panel. Esta página genera un código que se pega en Azure (variable PANEL_CLAVE). El código no revela la contraseña y nada sale de este equipo.</p>
+  <form id="f" autocomplete="off">
+    <label>Contraseña nueva (mínimo 12 caracteres)<input name="a" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Repita la contraseña<input name="b" type="password" autocomplete="new-password" minlength="12" required></label>
+    <p class="err" id="e" role="alert" hidden></p>
+    <button class="btn" type="submit">Generar código</button>
+  </form>
+  <div id="out" hidden>
+    <p><b>Código para Azure:</b></p>
+    <textarea id="code" rows="4" readonly style="width:100%;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line)"></textarea>
+    <p><button class="btn sm" type="button" id="copy">Copiar código</button></p>
+    <p class="mute small">Envíelo a quien administra Azure en AYASA para que lo pegue en PANEL_CLAVE. Guarde la contraseña en un lugar seguro: si la olvida, genere un código nuevo.</p>
+  </div>
+</main>
+<script src="/gestioninternaoj/app/clave.js"></script>
+</body>
+</html>

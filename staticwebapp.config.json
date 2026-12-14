@@ -148,16 +148,42 @@
    "statusCode": 404
   },
   {
-   "route": "/gestioninternaoj/*",
-   "statusCode": 404
-  },
-  {
    "route": "/inventario-piezas-graficas.*",
    "statusCode": 404
   },
   {
    "route": "/LEEME-PUBLICAR.txt",
    "statusCode": 404
+  },
+  {
+   "route": "/gestioninternaoj/datos/*",
+   "statusCode": 404
+  },
+  {
+   "route": "/gestioninternaoj/app/esquema.json",
+   "statusCode": 404
+  },
+  {
+   "route": "/gestioninternaoj/*.{php,md,bak}",
+   "statusCode": 404
+  },
+  {
+   "route": "/gestioninternaoj",
+   "headers": {
+    "X-Robots-Tag": "noindex, nofollow",
+    "Cache-Control": "no-store",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   }
+  },
+  {
+   "route": "/gestioninternaoj/*",
+   "headers": {
+    "X-Robots-Tag": "noindex, nofollow",
+    "Cache-Control": "no-store",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   }
   },
   {
    "route": "/3d/*",
@@ -167,6 +193,9 @@
    }
   }
  ],
+ "platform": {
+  "apiRuntime": "node:22"
+ },
  "responseOverrides": {
   "404": {
    "rewrite": "/404.html",
