@@ -352,7 +352,7 @@
           '<label>Resumen<textarea data-nf="x" rows="2" maxlength="400">' + esc(n.x) + '</textarea></label>' +
           '<div class="catf"><span class="cat-l">Categoría</span><div class="cats" role="radiogroup" aria-label="Categoría de la noticia">' + cats.map(function (c) { return '<button type="button" role="radio" class="cat" data-cat="' + esc(c) + '" aria-checked="' + (c === n.c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
           '<label class="datef">Fecha<input type="date" data-nf="d" value="' + esc(n.d) + '" required></label>' +
-          '<label>Enlace (opcional)<input data-nf="u" value="' + esc(n.u || '') + '" placeholder="https://… (nota completa, publicación en redes)"></label>' +
+          '<label>Enlace (opcional)<input data-nf="u" value="' + esc(n.u || '') + '" placeholder="https://… (un enlace de YouTube se ve como video en la tarjeta; también nota completa o redes)"></label>' +
           '<div class="acts"><label class="btn sm line">' + (n.img ? 'Cambiar foto' : 'Subir foto') + '<input type="file" accept="image/jpeg,image/png,image/webp" data-nup hidden></label>' +
           (n.img ? '<button type="button" class="lnk" data-act="news-noimg">Quitar foto</button>' : '') +
           '<button type="button" class="btn sm line del" data-act="news-del">Eliminar noticia</button></div>' +
