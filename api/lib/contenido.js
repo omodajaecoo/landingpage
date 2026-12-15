@@ -227,6 +227,9 @@ function cleanNews(items, cats) {
     const n = { c: String(it.c || ''), d: String(it.d || ''), t: t(it.t, 160), x: t(it.x, 400), img: String(it.img || ''), u: String(it.u || '').trim() };
     if (!n.t) throw new UserError('La noticia ' + k + ' no tiene título.');
     if (!cats.includes(n.c)) throw new UserError('La noticia ' + k + ' tiene una categoría no válida.');
+    // Categorías extra (una noticia puede estar también en Ecuador, por ejemplo)
+    const cx = Array.isArray(it.cx) ? it.cx.map(String).filter((x, j, a) => cats.includes(x) && x !== n.c && a.indexOf(x) === j) : [];
+    if (cx.length) n.cx = cx;
     if (!validDate(n.d)) throw new UserError('La noticia ' + k + ' tiene una fecha no válida.');
     if (n.img && !n.img.startsWith('data:') && !NEWS_IMG.test(n.img)) n.img = '';
     if (n.u && !/^(https?:\/\/[^\s"<>]{3,400}|[a-z0-9-]+\.html(#[a-z0-9-]+)?|\/[a-z0-9/-]*(#[a-z0-9-]+)?)$/i.test(n.u)) throw new UserError('El enlace de la noticia ' + k + ' no es válido (debe empezar con https://).');
