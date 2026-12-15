@@ -351,6 +351,7 @@
           '<label>Título<input data-nf="t" maxlength="160" value="' + esc(n.t) + '"></label>' +
           '<label>Resumen<textarea data-nf="x" rows="2" maxlength="400">' + esc(n.x) + '</textarea></label>' +
           '<div class="catf"><span class="cat-l">Categoría</span><div class="cats" role="radiogroup" aria-label="Categoría de la noticia">' + cats.map(function (c) { return '<button type="button" role="radio" class="cat" data-cat="' + esc(c) + '" aria-checked="' + (c === n.c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
+          '<div class="catf"><span class="cat-l">También en (opcional)</span><div class="cats" aria-label="Otras categorías de la noticia">' + cats.filter(function (c) { return c !== n.c; }).map(function (c) { return '<button type="button" role="checkbox" class="cat" data-cx="' + esc(c) + '" aria-checked="' + ((n.cx || []).indexOf(c) >= 0) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
           '<label class="datef">Fecha<input type="date" data-nf="d" value="' + esc(n.d) + '" required></label>' +
           '<label>Enlace (opcional)<input data-nf="u" value="' + esc(n.u || '') + '" placeholder="https://… (un enlace de YouTube se ve como video en la tarjeta; también nota completa o redes)"></label>' +
           '<div class="acts"><label class="btn sm line">' + (n.img ? 'Cambiar foto' : 'Subir foto') + '<input type="file" accept="image/jpeg,image/png,image/webp" data-nup hidden></label>' +
@@ -464,7 +465,9 @@
     var dv = ev.target.closest('[data-dev]');
     if (dv) { S.device = dv.getAttribute('data-dev'); $$('[data-dev]').forEach(function (b) { b.setAttribute('aria-pressed', b === dv); }); $('#pv').classList.toggle('mob', S.device === 'm'); fit(); return; }
     var ct = ev.target.closest('.cat[data-cat]');
-    if (ct) { var ci = +ct.closest('.news-item').getAttribute('data-ni'); newsTouch(false); S.draft[ci].c = ct.getAttribute('data-cat'); $$('.cat', ct.parentNode).forEach(function (x) { x.setAttribute('aria-checked', x === ct); }); newsPreview(); return; }
+    if (ct) { var ci = +ct.closest('.news-item').getAttribute('data-ni'); newsTouch(false); S.draft[ci].c = ct.getAttribute('data-cat'); if (S.draft[ci].cx) S.draft[ci].cx = S.draft[ci].cx.filter(function (c) { return c !== S.draft[ci].c; }); newsTouch(true); return; }
+    var cx = ev.target.closest('.cat[data-cx]');
+    if (cx) { var xi = +cx.closest('.news-item').getAttribute('data-ni'); newsTouch(false); var v = cx.getAttribute('data-cx'), arr = (S.draft[xi].cx || []).filter(function (c) { return c !== v; }); if (cx.getAttribute('aria-checked') !== 'true') arr.push(v); S.draft[xi].cx = arr; cx.setAttribute('aria-checked', arr.indexOf(v) >= 0); newsPreview(); return; }
     var nj = ev.target.closest('.pg-news');
     if (nj) { S.q = ''; $('#q').value = ''; S.page = S.schema.pages.findIndex(isNewsPage); S.newsOnly = true; renderPages(); renderPage(); document.body.classList.remove('pv-on'); setTimeout(function () { highlight('#noticias'); }, 900); return; }
     var b = ev.target.closest('[data-act]'); if (!b) return;
