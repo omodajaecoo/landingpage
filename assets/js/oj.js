@@ -99,6 +99,7 @@
       var p=panel();if(!p)return;var key={concesionarios:'dealers',talleres:'shops',exhibiciones:'exhibits'}[p.id]||'dealers';m.setAttribute('data-mode',key);
       var cur=($('[data-city-filter] [aria-pressed=true]',p)||{}).getAttribute?$('[data-city-filter] [aria-pressed=true]',p).getAttribute('data-city'):'all';
       marks.forEach(function(k){var n=+k.getAttribute('data-'+key);k.classList.toggle('off',!n);$('.n',k).textContent=n;k.classList.toggle('on',k.getAttribute('data-city')===cur)});
+      var tb=$('[data-tot]',m),tl=$('[data-tot-l]',m);if(tb){var t=$$('.shop',p).length;var L={dealers:['Concesionario','Concesionarios'],shops:['Taller','Talleres'],exhibits:['Exhibición','Exhibiciones']}[key];tb.textContent=t;tl.textContent=L[t===1?0:1]}
     }
     function pick(k){var p=panel();if(!p)return;var c=k.getAttribute('data-city');
       if(k.classList.contains('on'))c='all';
