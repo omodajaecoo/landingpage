@@ -325,6 +325,11 @@ fieldset{border:0;padding:0;margin:0}
 .ftr .soc a{text-decoration:underline;text-underline-offset:3px}
 .ftr .soc a:hover{border-color:var(--blue)}
 .ftr .soc svg{width:18px;height:18px}
+/* Iconos de redes (Martín 2026-12-16) */
+.ftr .soc{gap:10px}
+.ftr .soc a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.ftr .soc a:hover,.ftr .soc a:focus-visible{border-color:var(--blue);color:var(--blue)}
+.ftr .soc a svg{width:20px;height:20px;display:block}
 .ftr .bottom{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:24px;font-size:13px;color:#98a2a6}
 .ftr .dist{display:flex;align-items:center;gap:14px}
 .ftr .dist .ph{width:120px}
