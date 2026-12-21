@@ -21,7 +21,7 @@
   --ink:#111518;
   --mute:#5a6266;
   --line:#d9dcdd;
-  --panel:#f4f1ef;         /* gris cálido del manual */
+  --panel:#e6f2f5;         /* fondo claro de secciones: azul de marca #67b0c4 al 15 % (Martín 2026-12-21: sin beige, solo colores del manual) */
   --bg:#ffffff;
   --night:#0f1214;
   --night-2:#1a1f22;
@@ -672,7 +672,7 @@ ul.vers li::marker{color:var(--blue-deep)}
 .fmap-total b{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--blue-deep)}
 .fmap-total span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 @media(max-width:600px){.fmap-total{min-width:0;padding:8px 12px}.fmap-total b{font-size:24px}.fmap-total span{font-size:10.5px}}
-.fmap .nb{fill:#e6e3e0;stroke:#fff;stroke-width:1.5}
+.fmap .nb{fill:#e0e1e1;stroke:#fff;stroke-width:1.5}
 .fmap .ec{fill:#fff;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}
 .fmap .mk{cursor:pointer;outline:none}
 .fmap .mk .halo{fill:var(--blue);opacity:0;transition:opacity .2s}
@@ -799,8 +799,8 @@ table.compare thead th:first-child{width:92px}
 table.compare th[scope=row]{position:sticky;left:0;z-index:1;background:var(--panel);white-space:normal;font-size:11px;letter-spacing:.06em;box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
 table.compare thead th:first-child,table.compare tr>td:first-child:empty{position:sticky;left:0;z-index:1;background:var(--panel)}
 }
-/* Exhibiciones con color propio (Martín 2026-12-08): gris cálido y gris oscuro de marca */
-.shop.exh{background:var(--panel);border-color:#e2ddd9;border-top:3px solid var(--ink)}
+/* Exhibiciones con color propio (Martín 2026-12-08): gris claro derivado del Plata del manual (#B2B3B3) y gris oscuro de marca */
+.shop.exh{background:#f0f0f0;border-color:#e0e1e1;border-top:3px solid var(--ink)}
 .shop.exh .city{color:var(--ink)}
 .fmap[data-mode=exhibits]{border-top-color:var(--ink)}
 .fmap[data-mode=exhibits] .mk .dot{fill:var(--ink)}
@@ -825,7 +825,7 @@ table.compare thead th:first-child,table.compare tr>td:first-child:empty{positio
 .calc[data-type=h] [data-only=p],.calc[data-type=e] [data-only=p]{display:none}
 .rng{position:relative;padding-top:38px;--p:0%}
 .rng.sm{padding-top:34px}
-.rng-v{position:absolute;top:0;left:var(--p);transform:translateX(-50%);white-space:nowrap;font-size:20px;letter-spacing:.02em;color:var(--ink)}
+.rng-v{position:absolute;top:0;left:calc(12px + (100% - 24px) * var(--pn,0));transform:translateX(calc(var(--pn,0) * -100%));white-space:nowrap;font-size:20px;letter-spacing:.02em;color:var(--ink)}
 .rng.sm .rng-v{font-size:16px}
 .rng input{-webkit-appearance:none;appearance:none;width:100%;height:4px;margin:0;background:linear-gradient(var(--blue-deep),var(--blue-deep)) 0/var(--p) 100% no-repeat,var(--line);outline:none;cursor:pointer}
 .rng input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--blue-deep);box-shadow:0 1px 4px rgba(0,0,0,.18)}
@@ -990,4 +990,14 @@ table.compare thead th:first-child,table.compare tr>td:first-child:empty{positio
   .brandlink img,.brandlink svg{width:160px}
   .hcta{margin-left:6px}
   .hcta{padding:0 18px}
+}
+
+/* Calculadora en celular (Martín 2026-12-21): el valor no sigue al dedo (no queda tapado ni pegado al borde),
+   barra con margen lateral y zona táctil más alta */
+@media(max-width:700px){
+ .rng,.rng.sm{padding:0 12px}
+ .rng-v{position:static;display:block;transform:none;text-align:right;margin:0 -12px 6px 0}
+ .rng input{height:32px;background:linear-gradient(var(--blue-deep),var(--blue-deep)) 0 50%/var(--p) 4px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 4px no-repeat}
+ .rng input::-webkit-slider-thumb{width:28px;height:28px}
+ .rng input::-moz-range-thumb{width:24px;height:24px}
 }
