@@ -120,7 +120,7 @@
     function o(k){return $('[data-o="'+k+'"]',C)}
     function pressed(sel){return $(sel+'[aria-pressed=true]',C)}
     var km=$('#calc-km',C),ref=$('#calc-ref',C),LOSS=1.1,DAYS=30;
-    function fill(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.parentNode.style.setProperty('--p',p+'%')}
+    function fill(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.parentNode.style.setProperty('--p',p+'%');r.parentNode.style.setProperty('--pn',p/100)}
     function plural(n,a,b){return n===1?a:b}
     function run(){
       var mb=pressed('[data-m]'),t=mb.getAttribute('data-t'),d=JSON.parse(mb.getAttribute('data-d'));

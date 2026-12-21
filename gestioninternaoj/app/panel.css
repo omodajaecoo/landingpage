@@ -1,8 +1,8 @@
 /* OMODA | JAECOO · Panel de contenidos
    Misma línea gráfica del sitio (manual VIS): Source Han Sans, azul #67b0c4 (acentos),
-   #2f7a8e para botones con texto blanco, gris cálido #f4f1ef, plata #b2b3b3 y rojo solo en la raya del logo. */
+   #2f7a8e para botones con texto blanco, gris cálido #e6f2f5, plata #b2b3b3 y rojo solo en la raya del logo. */
 @font-face{font-family:"Source Han Sans";src:url(../../assets/fonts/source-han-sans-latin-400.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--blue:#67b0c4;--blue-deep:#2f7a8e;--blue-tint:#e6f2f5;--silver:#b2b3b3;--red:#ed1c24;--ink:#111518;--mute:#5a6266;--line:#d9dcdd;--panel:#f4f1ef;
+:root{--blue:#67b0c4;--blue-deep:#2f7a8e;--blue-tint:#e6f2f5;--silver:#b2b3b3;--red:#ed1c24;--ink:#111518;--mute:#5a6266;--line:#d9dcdd;--panel:#e6f2f5;
   --font:"Source Han Sans","Microsoft YaHei",Calibri,sans-serif;--top:64px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
