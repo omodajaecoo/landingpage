@@ -1001,3 +1001,17 @@ table.compare thead th:first-child,table.compare tr>td:first-child:empty{positio
  .rng input::-webkit-slider-thumb{width:28px;height:28px}
  .rng input::-moz-range-thumb{width:24px;height:24px}
 }
+
+/* J7 (banner 2026-12-21): auto a la izquierda y persona a la derecha; el texto va compacto arriba a la izquierda, sobre el cerro */
+@media (min-width:1101px),(min-width:701px) and (orientation:landscape){
+ .slide[data-model=J7],.mhero[data-model=J7]{align-items:start}
+ .slide[data-model=J7] .copy{padding-top:clamp(20px,2.6vw,44px)!important;padding-bottom:0}
+ .mhero[data-model=J7]>.band{padding-top:clamp(20px,2.6vw,44px)!important}
+ .slide[data-model=J7] .shade,.mhero[data-model=J7] .shade{inset:0;height:100%;background:linear-gradient(110deg,rgba(10,12,14,.72) 0,rgba(10,12,14,.32) 30%,transparent 48%)}
+ .slide[data-model=J7] .copy .lead{display:none}
+ .slide[data-model=J7] .copy .wrap{display:flex!important;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px 22px!important}
+ .slide[data-model=J7] .copy .wrap>.brandname,.slide[data-model=J7] .copy .wrap>.slide-t{flex-basis:100%;display:flex}
+ .slide[data-model=J7] .copy .wrap>.price{flex-basis:100%}
+ [data-model=J7] .mname .lg,.slide[data-model=J7] .slide-t .lg{height:clamp(26px,2.6vw,40px)!important}
+ .mhero[data-model=J7] .copy>div:last-child{display:grid!important;justify-items:start!important;gap:10px!important}
+}
