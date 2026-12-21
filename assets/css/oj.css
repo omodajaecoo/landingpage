@@ -1015,3 +1015,58 @@ table.compare thead th:first-child,table.compare tr>td:first-child:empty{positio
  [data-model=J7] .mname .lg,.slide[data-model=J7] .slide-t .lg{height:clamp(26px,2.6vw,40px)!important}
  .mhero[data-model=J7] .copy>div:last-child{display:grid!important;justify-items:start!important;gap:10px!important}
 }
+
+/* Nosotros, En Ecuador (Martín 2026-12-21): textos a lo ancho, debajo del título y las cifras */
+.ec-intro{margin-top:clamp(20px,2.4vw,32px)}
+.ec-intro p{max-width:none!important}
+.ec-intro .lead{margin:0 0 14px}
+.ec-intro .mute{margin:0}
+
+/* Fotos ampliables (visor propio de oj.js). Flechas = chevron del manual; cerrar en texto. */
+.zv-t{cursor:zoom-in}
+.zv-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html.zv-on{overflow:hidden}
+.zv{position:fixed;inset:0;z-index:1000;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(10,12,14,calc(.97 * var(--zo,1)));touch-action:none;overscroll-behavior:contain}
+.zv[hidden]{display:none}
+.zv-f{margin:0;grid-column:2;display:grid;justify-items:center;gap:12px;max-height:100svh;padding:64px 0 20px}
+.zv-f img{display:block;max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain;transition:transform .2s ease;user-select:none;-webkit-user-drag:none}
+.zv-f figcaption{display:flex;gap:18px;justify-content:space-between;width:100%;max-width:900px;color:#dfe5e7;font-size:14px;line-height:1.4}
+.zv-cnt{white-space:nowrap;color:var(--silver,#b2b3b3);letter-spacing:.08em}
+.zv-x{position:absolute;top:14px;right:14px;z-index:2;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
+.zv-x:hover,.zv-x:focus-visible{background:#fff;color:#0a0c0e}
+.zv-nav{width:48px;height:48px;justify-self:center;border:1px solid rgba(255,255,255,.7);background:transparent url(../img/manual-chevron-blanco.svg) center/12px auto no-repeat;cursor:pointer}
+.zv-nav:hover,.zv-nav:focus-visible{border-color:var(--blue);background-color:rgba(103,176,196,.18)}
+.zv-nav[hidden]{visibility:hidden;display:block}
+.zv-next{transform:scaleX(-1)}
+@media(max-width:700px){
+ .zv{grid-template-columns:minmax(0,1fr)}
+ .zv-f{grid-column:1;padding:64px 0 16px}
+ .zv-f img{max-height:calc(100svh - 160px)}
+ .zv-f figcaption{padding:0 16px;font-size:13px}
+ .zv-nav,.zv-nav[hidden]{display:none}
+}
+
+/* Revisión en celular (Martín 2026-12-21): zonas táctiles de al menos 44 px sin mover el diseño,
+   menú por encima del aviso de cookies, aviso más compacto y pie que no queda bajo los botones flotantes */
+.hdr.open{z-index:80}
+@media(max-width:700px){
+ .brandlink{padding:17px 0;margin:-17px 0}
+ .ftr .logo{display:inline-block;padding:15px 0;margin:-15px 0}
+ .subnav a{display:inline-block;padding:16px 4px;margin:0 -4px}
+ a.more{padding:10px 0;margin:-10px 0}
+ .ftr .dist{padding:10px 0;margin:-10px 0}
+ .dots button{height:44px;margin:-8px 0}
+ .dots button::before{top:21px}
+ .dots button[aria-current=true]::before{top:20px}
+ .tab{min-height:44px}
+ .dlm h3 a{display:inline-block;padding:7px 0;margin:-7px 0}
+ .prev{font-size:max(.66em,11px)}
+ .cookie{gap:12px;padding-top:14px}
+ .cookie p{font-size:13.5px;line-height:1.45}
+ .cookie .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;width:100%}
+ .cookie .btns .btn{width:100%;padding-inline:6px;letter-spacing:.06em;font-size:12px;white-space:nowrap;min-height:44px}
+ .cookie .btns [data-cookie=accept]{grid-column:1/-1}
+}
+/* Portadas en celular: las flechas del manual se reducen para no quedar debajo del texto */
+@media(max-width:600px){.cover::before{width:calc(clamp(56px,18vw,90px) - 14px);background-size:100% auto;background-position:left center}}
+@media(max-width:700px){.fabs.away,.fabs.at-ftr{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}}

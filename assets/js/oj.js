@@ -377,3 +377,70 @@ document.querySelectorAll('.v3d-play').forEach(function(b){
 (function(){var h=document.getElementById('hdr');if(!h)return;var n=document.querySelector('.notice');
 function f(){var v=h.offsetHeight+(n&&!n.hidden&&n.offsetParent!==null?n.offsetHeight:0);document.documentElement.style.setProperty('--hdr',v+'px')}
 f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(h);if(n)ro.observe(n)}})();
+
+/* Fotos ampliables (Martín 2026-12-21): visor propio, sin librerías. Usa el mismo archivo que ya cargó la página,
+   así que no descarga nada extra. Grupos: cada galería, las tarjetas de Tecnología y la foto de Colores.
+   Celular: deslizar a los lados = otra foto; deslizar hacia abajo o tocar fuera = cerrar. PC: flechas y Esc. */
+(function(){
+  var SEL='.gal>img.pic,#tecnologia .feat img.pic,.colors .stage>img.pic';
+  var imgs=[].slice.call(document.querySelectorAll(SEL)).filter(function(i){return !i.closest('a,button')});
+  if(!imgs.length)return;
+  var box,pic,cap,cnt,prev,next,list=[],k=0,last=null,sx=0,sy=0,dx=0,dy=0,touching=false;
+  function group(i){
+    var g=i.closest('.gal,.feat,.stage');
+    return [].slice.call(g.querySelectorAll('img.pic')).filter(function(x){return imgs.indexOf(x)>-1});
+  }
+  function build(){
+    box=document.createElement('div');box.className='zv';box.hidden=true;
+    box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Foto ampliada');
+    box.innerHTML='<button type="button" class="zv-x">Cerrar</button>'+
+      '<button type="button" class="zv-nav zv-prev" aria-label="Foto anterior"></button>'+
+      '<figure class="zv-f"><img alt=""><figcaption><span class="zv-cap"></span><span class="zv-cnt"></span></figcaption></figure>'+
+      '<button type="button" class="zv-nav zv-next" aria-label="Foto siguiente"></button>';
+    document.body.appendChild(box);
+    pic=box.querySelector('img');cap=box.querySelector('.zv-cap');cnt=box.querySelector('.zv-cnt');
+    prev=box.querySelector('.zv-prev');next=box.querySelector('.zv-next');
+    box.querySelector('.zv-x').addEventListener('click',close);
+    prev.addEventListener('click',function(e){e.stopPropagation();go(k-1)});
+    next.addEventListener('click',function(e){e.stopPropagation();go(k+1)});
+    box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('zv-f'))close()});
+    box.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;touching=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=dy=0;pic.style.transition='none'},{passive:true});
+    box.addEventListener('touchmove',function(e){if(!touching||e.touches.length!==1)return;dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;
+      if(Math.abs(dx)>Math.abs(dy))pic.style.transform='translateX('+dx+'px)';else if(dy>0){pic.style.transform='translateY('+dy+'px)';box.style.setProperty('--zo',Math.max(.3,1-dy/400))}},{passive:true});
+    box.addEventListener('touchend',function(){if(!touching)return;touching=false;pic.style.transition='';pic.style.transform='';box.style.removeProperty('--zo');
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(k+(dx<0?1:-1));else if(dy>90&&dy>Math.abs(dx))close()});
+    document.addEventListener('keydown',function(e){if(box.hidden)return;
+      if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(k+1);else if(e.key==='ArrowLeft')go(k-1);
+      else if(e.key==='Tab'){var f=[].slice.call(box.querySelectorAll('button')).filter(function(b){return !b.hidden}),a=f.indexOf(document.activeElement);
+        if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
+  }
+  function go(n){
+    if(!list.length)return;k=(n+list.length)%list.length;var s=list[k];
+    pic.src=s.currentSrc||s.src;pic.alt=s.alt||'';cap.textContent=s.alt||'';
+    var many=list.length>1;prev.hidden=next.hidden=!many;cnt.textContent=many?(k+1)+' / '+list.length:'';
+    if(many){[list[(k+1)%list.length],list[(k-1+list.length)%list.length]].forEach(function(x){var p=new Image();p.src=x.currentSrc||x.src})}
+  }
+  function open(i){
+    if(!box)build();
+    list=group(i);if(i.closest('.stage')){var sh=i.closest('.stage').querySelector('.show');if(sh)i=sh}
+    last=document.activeElement;go(list.indexOf(i));
+    box.hidden=false;document.documentElement.classList.add('zv-on');
+    box.querySelector('.zv-x').focus({preventScroll:true});
+  }
+  function close(){if(!box||box.hidden)return;box.hidden=true;document.documentElement.classList.remove('zv-on');if(last&&last.focus)last.focus({preventScroll:true})}
+  imgs.forEach(function(i){
+    i.classList.add('zv-t');i.tabIndex=0;i.setAttribute('role','button');
+    i.setAttribute('aria-label','Ampliar foto'+(i.alt?': '+i.alt:''));
+    i.addEventListener('click',function(){open(i)});
+    i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
+  });
+})();
+
+/* Botones flotantes en celular (revisión 2026-12-21): se apartan mientras la persona desplaza la página
+   y cuando el pie está a la vista (el pie ya tiene WhatsApp y Promesas), para no tapar contenido ni enlaces */
+(function(){
+  var box=document.querySelector('.fabs'),ftr=document.querySelector('.ftr');if(!box)return;
+  var mq=window.matchMedia('(max-width:700px)'),t=null;
+  addEventListener('scroll',function(){if(!mq.matches)return;box.classList.add('away');clearTimeout(t);t=setTimeout(function(){box.classList.remove('away')},700)},{passive:true});
+  if(ftr&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(e){box.classList.toggle('at-ftr',e.isIntersecting&&mq.matches)})},{rootMargin:'0px 0px -60px 0px'}).observe(ftr)}
+})();
