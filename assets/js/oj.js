@@ -444,3 +444,29 @@ f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObse
   addEventListener('scroll',function(){if(!mq.matches)return;box.classList.add('away');clearTimeout(t);t=setTimeout(function(){box.classList.remove('away')},700)},{passive:true});
   if(ftr&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(e){box.classList.toggle('at-ftr',e.isIntersecting&&mq.matches)})},{rootMargin:'0px 0px -60px 0px'}).observe(ftr)}
 })();
+
+/* Navidad (Martín 2026-12-23): gorro de Santa en el logo y nieve suave. Se activa solo entre NAV_DESDE y NAV_HASTA
+   (inclusive). Para apagarlo antes, cambiar NAV_HASTA a una fecha pasada. Sin nieve si el usuario pidió menos movimiento. */
+(function(){
+  var NAV_DESDE='2026-12-01',NAV_HASTA='2027-01-06';
+  var d=new Date(),hoy=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  if(/[?&]navidad=0/.test(location.search)||hoy<NAV_DESDE||hoy>NAV_HASTA)return;
+  document.documentElement.classList.add('navidad');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
+  c.className='nieve';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  var W,H,R,F=[],run=true,last=0;
+  function size(){R=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*R;c.height=H*R;x.setTransform(R,0,0,R,0,0);
+    var n=Math.round(Math.min(110,Math.max(35,W*H/12000)));
+    while(F.length<n)F.push(flake(true));F.length=n}
+  function flake(any){var r=Math.random()*2.6+1.6;return{x:Math.random()*W,y:any?Math.random()*H:-6,r:r,v:r*.35+.25,s:Math.random()*6.28,w:Math.random()*.6+.2,
+    col:Math.random()<.5?'255,255,255':'178,179,179',a:Math.random()*.35+.55}}
+  function draw(t){if(!run)return;var dt=Math.min(50,t-(last||t));last=t;x.clearRect(0,0,W,H);
+    for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt/16;f.s+=.012*dt/16;f.x+=Math.sin(f.s)*f.w*dt/16;
+      if(f.y>H+6||f.x<-10||f.x>W+10){F[i]=flake(false);continue}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba('+f.col+','+f.a+')';x.fill()}
+    requestAnimationFrame(draw)}
+  size();addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(draw)}});
+  requestAnimationFrame(draw);
+})();
