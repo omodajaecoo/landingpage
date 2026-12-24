@@ -470,3 +470,69 @@ f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObse
   document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(draw)}});
   requestAnimationFrame(draw);
 })();
+
+/* Santa en trineo (Martín 2026-12-24): mismo período que la nieve (clase .navidad). Al tocarlo dice «ho ho ho»
+   (voz sintetizada con Web Audio, sin archivo), avanza, pasa en grande sobre la imagen y vuelve a su lugar. */
+(function(){
+  if(!document.documentElement.classList.contains('navidad'))return;
+  var logo=document.querySelector('.hdr .brandlink');if(!logo)return;
+  var li=logo.querySelector('img'),SRC=li?new URL('../navidad/santa.svg',li.src).href:'/assets/img/navidad/santa.svg';
+  var b=document.createElement('button');b.type='button';b.className='santa';b.setAttribute('aria-label','Santa Claus: tócalo');
+  b.innerHTML='<img src="'+SRC+'" alt="" width="960" height="570">';var hdr=logo.closest('.hdr');hdr.appendChild(b);
+  /* El trineo usa solo el espacio libre entre el logo y el menú (máx. 72 px); si no hay lugar, se oculta */
+  function fit(){b.style.width='';b.hidden=false;var n=[].slice.call(document.querySelectorAll('.hdr .nav>*,.hdr .menu')).filter(function(x){return x.offsetParent});
+    if(!n.length)return;var lr=(logo.querySelector('img')||logo).getBoundingClientRect().right,nl=Math.min.apply(null,n.map(function(x){return x.getBoundingClientRect().left}));
+    var room=nl-lr-12,w=Math.min(b.getBoundingClientRect().width,room);if(w<34){b.hidden=true;return}b.style.width=w+'px';
+    var lb=logo.getBoundingClientRect(),hb=hdr.getBoundingClientRect(),li2=logo.querySelector('img'),ib=li2?li2.getBoundingClientRect():lb;
+    b.style.left=(ib.right-hb.left+1)+'px';b.style.top=(ib.top+ib.height/2-hb.top)+'px'}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  var ac=null;
+  function ho(){
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){return}
+    var t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=.9;out.connect(ac.destination);
+    var comp=ac.createDynamicsCompressor();comp.connect(out);
+    [0,.42,.84].forEach(function(o,k){
+      var t=t0+o,len=k===2?.42:.3;
+      /* «h»: soplo corto */
+      var n=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=buf.getChannelData(0);
+      for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+      n.buffer=buf;var nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1200;nf.Q.value=.8;
+      var ng=ac.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.25,t+.03);ng.gain.linearRampToValueAtTime(0,t+.1);
+      n.connect(nf);nf.connect(ng);ng.connect(comp);n.start(t);n.stop(t+.12);
+      /* «o»: voz grave con formantes de la vocal o */
+      var v=ac.createOscillator();v.type='sawtooth';var f0=k===2?92:104;
+      v.frequency.setValueAtTime(f0*1.12,t+.06);v.frequency.exponentialRampToValueAtTime(f0*.82,t+.06+len);
+      var vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.5;vg.gain.value=2.5;vib.connect(vg);vg.connect(v.frequency);
+      var g=ac.createGain();g.gain.setValueAtTime(0,t+.05);g.gain.linearRampToValueAtTime(.55,t+.1);g.gain.setValueAtTime(.5,t+.04+len*.6);g.gain.exponentialRampToValueAtTime(.001,t+.08+len);
+      [[480,7,1],[820,9,.55],[2600,12,.12]].forEach(function(F){var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=F[0];bp.Q.value=F[1];var fg=ac.createGain();fg.gain.value=F[2]*3;v.connect(bp);bp.connect(fg);fg.connect(g)});
+      g.connect(comp);v.start(t+.05);vib.start(t+.05);v.stop(t+.12+len);vib.stop(t+.12+len);
+    });
+  }
+  /* Voz real (archivo de audio). Si el archivo no está, no suena nada (la voz sintetizada ho() quedó como respaldo sin uso). */
+  var AUD=li?new URL('../../audio/santa-hohoho.mp3',li.src).href:'/assets/audio/santa-hohoho.mp3',snd=null;
+  function voz(){try{snd=snd||new Audio(AUD);snd.currentTime=0;var pr=snd.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+  var busy=false;
+  b.addEventListener('click',function(){
+    if(busy)return;busy=true;voz();
+    var r=b.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+    if(!document.body.animate){busy=false;return}
+    var f=document.createElement('img');f.src=SRC;f.alt='';f.className='santa-vuelo';
+    f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';document.body.appendChild(f);b.classList.add('vuela');
+    var big=Math.min(vw*.62,560)/r.width,h=r.height,
+        cx=vw*.5-r.width*big/2-r.left,cy=Math.max(vh*.42,160)-h*big/2-r.top,
+        T=function(x,y,s,a){return 'translate('+x+'px,'+y+'px) scale('+s+') rotate('+(a||0)+'deg)'};
+    var an=f.animate([
+      {transform:T(0,0,1),offset:0},
+      {transform:T(6,-10,1.1,-6),offset:.1},
+      {transform:T(cx+vw*.18,cy-vh*.08,big*.8,-4),offset:.38,easing:'ease-in-out'},
+      {transform:T(cx,cy,big,3),offset:.55,easing:'ease-in-out'},
+      {transform:T(-r.left-r.width*big-60,cy+vh*.06,big,6),offset:.76,opacity:1},
+      {transform:T(-r.left-r.width*big-60,cy,big,0),offset:.77,opacity:0},
+      {transform:T(vw-r.left+40,-r.top-h*2,1.6,0),offset:.78,opacity:0},
+      {transform:T(vw-r.left+20,-r.top-h*2,1.6,-8),offset:.8,opacity:1},
+      {transform:T(0,0,1,0),offset:1,opacity:1,easing:'ease-out'}
+    ],{duration:5600,easing:'ease-in-out'});
+    var end=function(){f.remove();b.classList.remove('vuela');busy=false};
+    an.onfinish=end;an.oncancel=end;
+  });
+})();
