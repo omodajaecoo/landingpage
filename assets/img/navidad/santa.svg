@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570">
+<title>Santa Claus en trineo navideño</title>
+<desc>Ilustración vectorial original a color, con Santa sonriente, regalos, saco y trineo rojo con acabados dorados. Fondo transparente.</desc>
+<defs>
+  <linearGradient id="red" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#ff5354"/><stop offset=".38" stop-color="#e52735"/><stop offset=".77" stop-color="#c21229"/><stop offset="1" stop-color="#850c24"/>
+  </linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8494b"/><stop offset=".56" stop-color="#d51b30"/><stop offset="1" stop-color="#a50e25"/></linearGradient>
+  <linearGradient id="sleigh" x1="0" y1="0" x2=".22" y2="1"><stop stop-color="#f84647"/><stop offset=".48" stop-color="#d91c2c"/><stop offset=".82" stop-color="#b10c23"/><stop offset="1" stop-color="#810e23"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff0a5"/><stop offset=".28" stop-color="#f5cd71"/><stop offset=".61" stop-color="#d69b3f"/><stop offset="1" stop-color="#a66422"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffefaa"/><stop offset=".37" stop-color="#e9b454"/><stop offset=".65" stop-color="#b97727"/><stop offset="1" stop-color="#8e4a1a"/></linearGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fffdf8"/><stop offset=".65" stop-color="#f4f2e9"/><stop offset="1" stop-color="#d9dce0"/></linearGradient>
+  <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffe0bb"/><stop offset=".55" stop-color="#fac0a0"/><stop offset="1" stop-color="#e49b82"/></linearGradient>
+  <linearGradient id="sack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c99a61"/><stop offset=".52" stop-color="#a97745"/><stop offset="1" stop-color="#75502f"/></linearGradient>
+  <linearGradient id="black" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#44434b"/><stop offset=".5" stop-color="#262631"/><stop offset="1" stop-color="#171923"/></linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#5fc1bd"/><stop offset="1" stop-color="#187c85"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#70b775"/><stop offset="1" stop-color="#24784c"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83c9e8"/><stop offset="1" stop-color="#348daf"/></linearGradient>
+</defs>
+<!-- Sleigh runner and metal fittings -->
+<g id="patines">
+  <path d="M275 451H296V518H275Z M742 450H765V518H742Z" fill="#7b4d26"/>
+  <path d="M280 448H291V514H280Z M747 448H759V514H747Z" fill="url(#gold)"/>
+  <path d="M210 456 C174 441 149 464 149 489 C149 520 174 534 212 534 H810 C858 534 895 518 909 488" fill="none" stroke="#78451f" stroke-width="22" stroke-linecap="round"/>
+  <path d="M210 452 C174 437 149 460 149 485 C149 514 174 530 212 530 H810 C858 530 895 514 909 484" fill="none" stroke="url(#metal)" stroke-width="19" stroke-linecap="round"/>
+  <path d="M210 447 C183 435 157 454 157 481 C157 507 178 522 215 522 H811 C852 522 884 510 900 486" fill="none" stroke="#fff0ac" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
+  <g fill="url(#gold)" stroke="#955d2b" stroke-width="2"><circle cx="285" cy="524" r="7"/><circle cx="754" cy="524" r="7"/></g>
+</g>
+<!-- Rear wall and bench -->
+<g id="interior">
+  <path d="M247 321 Q273 351 334 350 H702 Q763 338 794 275 L855 244 Q892 239 906 271 V380 Q906 413 862 420 H291Z" fill="#79132a"/>
+  <path d="M320 334 H712 Q734 334 742 352 L728 380 H318Z" fill="#611329"/>
+  <path d="M340 334 Q397 319 477 324 H610 Q665 327 685 349 H337Z" fill="#a81731"/>
+</g>
+<!-- Gifts behind the sack -->
+<g id="regalos">
+  <g transform="rotate(-13 729 186)">
+    <rect x="672" y="132" width="104" height="115" rx="8" fill="url(#blue)" stroke="#337e9a" stroke-width="2"/>
+    <path d="M672 177H776V194H672Z M714 132H733V247H714Z" fill="#fff5dc"/>
+    <rect x="665" y="132" width="118" height="20" rx="5" fill="#6fb6d8" stroke="#438eaa" stroke-width="2"/>
+    <path d="M714 132H733V152H714Z" fill="#fff6dd"/>
+    <path d="M722 132 C684 117 684 94 704 99 Q722 102 725 128 C740 100 761 101 765 115 Q766 131 729 132" fill="none" stroke="#ffedc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="724" cy="132" r="6" fill="#fff7de"/>
+  </g>
+  <g transform="rotate(15 813 205)">
+    <rect x="774" y="161" width="80" height="89" rx="5" fill="url(#green)" stroke="#26794e" stroke-width="2"/>
+    <path d="M804 161H820V250H804Z M774 197H854V212H774Z" fill="#f4c15d"/>
+    <rect x="769" y="160" width="90" height="17" rx="4" fill="#57a867"/>
+    <path d="M804 160H820V177H804Z" fill="#ffdb7c"/>
+    <path d="M813 160 C789 146 785 133 801 136 Q813 140 813 158 Q834 137 843 145 Q853 158 813 160Z" fill="none" stroke="#f6cc68" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="813" cy="161" r="5" fill="#ffe6a2"/>
+  </g>
+  <g transform="rotate(-7 653 215)">
+    <rect x="616" y="185" width="74" height="82" rx="5" fill="#b94254" stroke="#932f44" stroke-width="2"/>
+    <rect x="610" y="179" width="86" height="18" rx="5" fill="#e87878"/>
+    <path d="M644 179H661V267H644Z M616 222H690V233H616Z" fill="#f5d696"/>
+    <path d="M652 180 Q628 163 636 155 Q649 148 653 176 Q669 148 680 157 Q690 173 655 180" fill="none" stroke="#ffe1a8" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+<!-- Sack, soft folds, drawstring and rim -->
+<g id="saco">
+  <path d="M641 228 C629 257 612 321 625 365 Q634 395 673 410 H819 C867 396 886 356 865 311 L846 228Z" fill="url(#sack)" stroke="#805330" stroke-width="3.5"/>
+  <path d="M641 228 C636 216 650 210 675 209 Q749 218 817 209 Q851 208 853 225 Q855 243 826 249 Q736 268 657 246 Q642 241 641 228Z" fill="#ae8050" stroke="#795131" stroke-width="3"/>
+  <path d="M657 223 Q737 242 835 224" fill="none" stroke="#d4aa73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M647 251 Q740 274 848 247" fill="none" stroke="#6f492f" stroke-width="11" stroke-linecap="round"/>
+  <path d="M648 250 Q741 268 848 246" fill="none" stroke="#dca660" stroke-width="5" stroke-linecap="round"/>
+  <path d="M677 270 Q690 302 670 345 M803 275 Q784 305 800 340" fill="none" stroke="#865c39" stroke-width="5" stroke-linecap="round"/>
+  <path d="M650 287 Q636 330 651 356 M688 272 Q699 298 685 314" fill="none" stroke="#d4a679" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <path d="M845 246 C879 223 888 249 861 267 Q840 276 842 248 M848 250 Q872 277 875 298" fill="none" stroke="#77502e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M845 244 C879 222 884 248 860 264 Q840 272 842 247 M848 248 Q870 275 875 297" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="875" cy="300" r="5" fill="#e5b760"/>
+</g>
+<!-- Santa's coat and arms -->
+<g id="santa">
+  <path d="M405 218 Q439 197 492 203 Q554 201 596 243 C625 271 638 317 620 367 H361 C347 320 364 266 405 218Z" fill="url(#coat)" stroke="#a8192c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M406 229 Q380 260 385 304 M570 226 Q599 253 608 286" fill="none" stroke="#ff6865" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M478 233 H503 L506 363 H477Z" fill="url(#fur)"/>
+  <path d="M385 303 C452 319 551 318 610 300 V336 Q501 355 382 337Z" fill="url(#black)" stroke="#25222c" stroke-width="2"/>
+  <rect x="468" y="301" width="57" height="49" rx="7" fill="url(#gold)" stroke="#b97829" stroke-width="2.5"/>
+  <rect x="479" y="312" width="35" height="27" rx="3" fill="#252530"/>
+  <path d="M475 308H515" fill="none" stroke="#ffebad" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="491" cy="282" r="6.5" fill="#33313b"/>
+  <circle cx="489" cy="280" r="2" fill="#757078"/>
+  <!-- Left sleeve -->
+  <path d="M395 238 Q371 247 351 270 L311 307 Q294 324 308 341 Q324 356 345 342 L386 310 Q409 289 422 264" fill="url(#coat)" stroke="#a8192c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M392 250 Q359 282 330 306" fill="none" stroke="#ff7772" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <!-- Right sleeve -->
+  <path d="M577 239 Q612 244 631 279 L642 320 Q649 343 625 352 Q602 360 590 338 L574 308 Q565 286 558 276" fill="url(#coat)" stroke="#a8192c" stroke-width="3"/>
+  <path d="M601 260 Q618 276 625 303" fill="none" stroke="#ff6865" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <!-- cuffs -->
+  <path d="M312 299 Q324 292 334 302 L347 319 Q352 328 342 338 L329 348 Q321 353 313 345 L299 329 Q292 319 300 311Z" fill="url(#fur)" stroke="#cbd0d2" stroke-width="2.5"/>
+  <path d="M589 315 Q598 304 609 310 L631 319 Q642 325 638 340 L633 348 Q630 355 618 351 L597 344 Q586 340 587 329Z" fill="url(#fur)" stroke="#cbd0d2" stroke-width="2.5"/>
+  <!-- Left mitten holds the reins, right mitten rests on sleigh -->
+  <path d="M310 309 Q300 303 288 313 L277 325 Q269 338 282 346 Q287 350 295 347 Q310 356 321 347 Q334 336 322 321 L315 314Z" fill="url(#black)" stroke="#21202a" stroke-width="2.5"/>
+  <path d="M282 327 Q288 316 298 316" fill="none" stroke="#57535c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M616 325 Q629 318 640 329 L650 341 Q655 356 640 362 Q631 366 619 358 Q610 362 604 355 Q593 345 604 333Z" fill="url(#black)" stroke="#21202a" stroke-width="2.5"/>
+  <path d="M609 334 Q618 327 627 330" fill="none" stroke="#57535c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Head -->
+  <ellipse cx="420" cy="161" rx="15" ry="21" fill="url(#skin)" stroke="#d79378" stroke-width="2"/>
+  <ellipse cx="566" cy="161" rx="15" ry="21" fill="url(#skin)" stroke="#d79378" stroke-width="2"/>
+  <path d="M417 151 Q424 148 427 158 M568 151 Q561 148 559 158" fill="none" stroke="#d68c75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M425 121 Q427 81 489 79 Q551 79 565 115 L568 173 Q560 211 520 231 Q495 242 472 230 Q432 217 420 177Z" fill="url(#skin)" stroke="#d99a80" stroke-width="2.5"/>
+  <!-- Wisps of hair -->
+  <path d="M424 136 Q416 145 422 170 Q428 161 431 151 L434 134Z M560 133 Q572 144 566 172 Q560 164 556 150 L553 133Z" fill="url(#fur)" stroke="#d6d6d5" stroke-width="1.8"/>
+  <!-- cheeks -->
+  <ellipse cx="441" cy="180" rx="16" ry="9" fill="#ed9081" opacity=".84"/>
+  <ellipse cx="546" cy="180" rx="16" ry="9" fill="#ed9081" opacity=".84"/>
+  <!-- eyes and brows -->
+  <path d="M443 147 Q456 136 470 147 M514 147 Q529 136 543 147" fill="none" stroke="#f8f2e8" stroke-width="9.5" stroke-linecap="round"/>
+  <ellipse cx="458" cy="158" rx="9" ry="11" fill="#362e35"/><ellipse cx="527" cy="158" rx="9" ry="11" fill="#362e35"/>
+  <circle cx="455" cy="154" r="3.1" fill="#fff"/><circle cx="524" cy="154" r="3.1" fill="#fff"/>
+  <!-- Beard: layered flowing shapes -->
+  <path d="M423 174 Q426 184 439 186 Q450 187 459 181 Q476 187 492 188 Q510 187 529 181 Q547 190 558 182 L565 172 Q573 202 557 228 Q552 243 541 250 Q534 262 519 265 Q509 277 492 282 Q479 276 467 268 Q455 267 446 255 Q429 250 424 234 Q408 220 416 196 Q414 182 423 174Z" fill="url(#fur)" stroke="#c9cdd1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M427 208 Q436 239 459 249 M446 223 Q459 245 479 253 M550 207 Q548 237 525 249 M529 227 Q518 247 502 256" fill="none" stroke="#d2d6d9" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M436 199 Q443 212 458 214 M548 199 Q541 212 526 214 M476 242 Q491 254 507 240" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+  <!-- Smile -->
+  <path d="M472 199 Q493 218 516 198 Q513 224 493 224 Q479 224 472 199Z" fill="#8d3a3f"/>
+  <path d="M480 204 Q493 210 506 204 L502 210 Q490 215 483 210Z" fill="#fff4df"/>
+  <path d="M486 219 Q494 213 502 219" fill="#d87577"/>
+  <!-- Moustache -->
+  <path d="M491 184 Q477 173 459 183 Q446 189 435 185 Q440 203 458 203 Q477 204 492 194 Q509 206 526 203 Q543 203 550 185 Q537 190 526 183 Q510 174 495 184Z" fill="#fffdfa" stroke="#d5d8da" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M445 192 Q464 198 479 188 M539 192 Q519 198 505 188" fill="none" stroke="#e5e3dd" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="493" cy="179" rx="15" ry="11" fill="#e69782" stroke="#d78676" stroke-width="1.5"/>
+  <ellipse cx="489" cy="175" rx="7" ry="3.5" fill="#ffbdab" opacity=".9"/>
+  <!-- Hat -->
+  <path d="M415 119 C416 82 445 44 489 35 C539 25 586 47 612 85 Q625 103 628 123 L608 132 Q590 101 566 100 Q558 100 558 120Z" fill="url(#red)" stroke="#ab1b2e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M436 88 Q460 49 500 47 Q535 41 563 56" fill="none" stroke="#ff7b75" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+  <path d="M561 85 Q573 77 586 84" fill="none" stroke="#a51a30" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M421 112 Q410 111 407 124 Q402 142 418 148 Q487 139 556 147 Q574 145 577 130 Q577 116 563 113 Q495 106 421 112Z" fill="url(#fur)" stroke="#ccd0d2" stroke-width="2.5"/>
+  <path d="M420 120 Q482 113 558 121" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M608 115 Q615 106 628 110 Q641 109 648 121 Q658 128 655 143 Q657 157 645 163 Q635 171 625 166 Q614 169 605 158 Q594 152 596 138 Q593 126 608 115Z" fill="url(#fur)" stroke="#cbd0d3" stroke-width="2.5"/>
+  <path d="M608 127 Q616 119 627 119" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- Two leather reins, before the sleigh's wall and under Santa's hand -->
+<g id="riendas" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M292 327 C209 312 111 296 35 318 C112 335 199 355 292 337" stroke="#6b4027" stroke-width="6.5"/>
+  <path d="M292 325 C209 310 111 294 35 316 C112 333 199 353 292 335" stroke="#ad7444" stroke-width="2.2"/>
+  <g fill="url(#gold)" stroke="#a86b29" stroke-width="1.5"><circle cx="102" cy="308" r="5"/><circle cx="179" cy="311" r="5"/><circle cx="245" cy="320" r="5"/></g>
+</g>
+<!-- Main body of sleigh -->
+<g id="trineo">
+  <path d="M226 317 C231 299 246 288 262 294 C276 298 277 314 270 326 C297 345 330 356 384 356 H722 Q777 356 790 330 L796 290 Q799 269 819 260 Q848 245 872 255 Q893 264 899 293 L900 391 Q899 469 818 481 H323 C267 479 231 457 212 423 C192 389 202 344 226 317Z" fill="url(#sleigh)" stroke="#90132a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- front curl -->
+  <path d="M235 330 C212 323 210 301 226 286 C242 269 270 278 275 297 C279 311 268 322 256 317" fill="none" stroke="#a26528" stroke-width="12" stroke-linecap="round"/>
+  <path d="M235 326 C212 319 210 297 226 282 C242 265 270 274 275 293 C279 307 268 318 256 313" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M224 296 Q230 279 246 280" fill="none" stroke="#fff2b6" stroke-width="3" stroke-linecap="round"/>
+  <!-- high back and top rim -->
+  <path d="M268 329 C290 350 333 361 383 361 H724 Q784 361 798 332 L804 293 Q807 273 826 267 Q852 257 874 265" fill="none" stroke="#9a112b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M265 325 C292 345 333 354 383 354 H724 Q779 354 792 328 L798 290 Q802 271 822 261 Q848 252 872 261" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shaded base and reflections -->
+  <path d="M224 392 Q242 457 325 464 H814 Q879 453 892 406 Q884 469 818 481 H323 Q240 476 215 425Z" fill="#8c0d25" opacity=".35"/>
+  <path d="M242 349 Q269 374 331 381 H750" fill="none" stroke="#ff7774" stroke-width="5" stroke-linecap="round" opacity=".46"/>
+  <!-- ornamental gold border -->
+  <path d="M236 365 C238 417 274 451 327 452 H809 Q864 450 871 393" fill="none" stroke="#8f4f20" stroke-width="9" stroke-linecap="round"/>
+  <path d="M236 362 C238 414 274 448 327 449 H809 Q864 447 871 390" fill="none" stroke="url(#gold)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M250 399 Q268 433 321 438" fill="none" stroke="#ffe7a0" stroke-width="2" stroke-linecap="round"/>
+  <!-- gold decorative scrollwork -->
+  <g fill="none" stroke="url(#gold)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M403 407 H447 C467 407 470 395 460 390 C451 386 445 391 447 399 M449 408 Q466 422 481 417 Q488 414 486 410"/>
+    <path d="M706 407 H662 C642 407 639 395 649 390 C658 386 664 391 662 399 M660 408 Q643 422 628 417 Q621 414 623 410"/>
+    <path d="M506 406 Q527 389 555 403 Q582 389 604 406 Q582 423 555 410 Q527 423 506 406Z"/>
+  </g>
+  <g fill="url(#gold)">
+    <circle cx="392" cy="407" r="4.5"/><circle cx="717" cy="407" r="4.5"/>
+    <path d="M555 379 Q561 397 578 406 Q561 413 555 431 Q548 413 531 406 Q548 397 555 379Z"/>
+    <circle cx="555" cy="406" r="4" fill="#fff1b0"/>
+    <path d="M788 402 L792 410 L801 412 L794 418 L795 427 L788 422 L781 427 L782 418 L775 412 L784 410Z"/>
+    <path d="M319 402 L323 410 L332 412 L325 418 L326 427 L319 422 L312 427 L313 418 L306 412 L315 410Z"/>
+  </g>
+</g>
+</svg>
